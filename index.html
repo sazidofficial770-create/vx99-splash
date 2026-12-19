@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>VX99 Splash</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #050811;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    .splash {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .splash::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.08) 0%,
+        rgba(0, 0, 0, 0.12) 60%,
+        rgba(2, 6, 18, 0.92) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+    .loader-wrap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 28px;
+      z-index: 2;
+      padding: 0 22px;
+      text-align: center;
+      color: #fff;
+    }
+    .bar-shell {
+      width: 100%;
+      max-width: 420px;
+      height: 14px;
+      margin: 0 auto 12px;
+      padding: 2px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(96, 215, 255, 0.85);
+      background: rgba(5, 14, 30, 0.78);
+      box-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+      overflow: hidden;
+    }
+    .bar-fill {
+      width: 1%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b, #fde047, #38bdf8);
+      transition: width 0.08s linear;
+    }
+    .status {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+    }
+    .sub {
+      margin-top: 4px;
+      font-size: 11px;
+      opacity: 0.8;
+      letter-spacing: 1px;
+    }
+    .done-screen {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      background: #060b16;
+      color: #fff;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .done-screen.show { display: flex; }
+    .btn {
+      padding: 10px 18px;
+      border: 0;
+      border-radius: 8px;
+      background: #38bdf8;
+      color: #04101c;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="splash" id="splash">
+    <img class="bg-img" src="./1797697388707.jpg" alt="VX99 Splash" />
+    <div class="loader-wrap">
+      <div class="bar-shell">
+        <div class="bar-fill" id="bar"></div>
+      </div>
+      <div class="status" id="status">LOADING... 1%</div>
+      <div class="sub">18+ | Responsible Gaming | vx99.com</div>
+    </div>
+  </div>
+
+  <div class="done-screen" id="done">
+    <div>লোডিং ১০০% সম্পন্ন</div>
+    <button class="btn" id="replay">আবার দেখুন</button>
+  </div>
+
+  <script>
+    const bar = document.getElementById("bar");
+    const status = document.getElementById("status");
+    const done = document.getElementById("done");
+    let pct = 1;
+    let timer;
+
+    function startLoad() {
+      pct = 1;
+      done.classList.remove("show");
+      bar.style.width = "1%";
+      status.textContent = "LOADING... 1%";
+      clearInterval(timer);
+      timer = setInterval(() => {
+        pct += 1;
+        bar.style.width = pct + "%";
+        status.textContent = "LOADING... " + pct + "%";
+        if (pct >= 100) {
+          clearInterval(timer);
+          setTimeout(() => done.classList.add("show"), 350);
+        }
+      }, 45);
+    }
+
+    document.getElementById("replay").addEventListener("click", startLoad);
+    startLoad();
+  </script>
+</body>
+</html>
